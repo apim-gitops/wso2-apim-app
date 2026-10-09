@@ -48,17 +48,16 @@ wso2-apim-app/
 │   └── README.md               # Placeholder for future WSO2 configuration overrides
 └── ui-customization/
     ├── devportal/
-    │   ├── index.jsp            # JSP override, injects window.__ENV.VERSION at runtime
     │   └── override/src/app/components/Base/
-    │       └── index.jsx        # Base layout override (footer branding)
+    │       └── index.jsx        # Base layout override (footer branding example)
     ├── publisher/
     │   └── override/src/app/components/Base/
-    │       ├── index.jsx        # Base layout override (toaster + footer)
+    │       ├── index.jsx        # Base layout override (toaster + footer example)
     │       └── Footer/
     │           └── Footer.jsx   # Custom footer component
     └── admin/
         └── override/src/app/components/Base/
-            └── index.jsx        # Base layout override (footer + toaster)
+            └── index.jsx        # Base layout override (footer + toaster example)
 ```
 
 ## Docker Build
@@ -83,10 +82,10 @@ The `Dockerfile` uses a **three-stage** build:
 
 ## UI Customizations
 
+This build follows documentation from WSO2 [Advanced UI customization](https://apim.docs.wso2.com/en/4.7.0/reference/customize-product/customizations/advanced-ui-customization/). The system consists of overriding React components, baking it inside the app. Our Doker build automates adding ovverides to the application. To add your own UI Customization, follow the WSO2 documentation and override React components in `ui-customization` folder
+
 ### DevPortal
 
-- **`index.jsp`**: injects `window.__ENV = { VERSION: '<env-var>' }` at page load,
-  read from the container's `VERSION` environment variable (falls back to `'dev'`).
 - **`Base/index.jsx`**: React class component override (`LayoutLegacy`) with
   Material UI theming: Inetum-branded footer, OIDC logout, user menu,
   organization selector, language switcher.
@@ -95,12 +94,12 @@ The `Dockerfile` uses a **three-stage** build:
 
 - **`Base/index.jsx`**: functional component override. Sets the page title from
   theme settings and renders the custom `Footer`.
-- **`Base/Footer/Footer.jsx`**: displays `"WSO2 API-M 4.7.0+X.Y.Z | 2026 Inetum Tunisie"`
+- **`Base/Footer/Footer.jsx`**: displays `"WSO2 API-M 4.7.0+X.Y.Z | 2026 Custom Branding"`
   with theme-aware styling (background `#1F4E79`). Optionally renders a `FeedbackForm`.
 
 ### Admin
 
-- **`Base/index.jsx`**: Inetum-branded footer (`#1F4E79`, "WSO2 API-M {version} | Inetum Tunisie")
+- **`Base/index.jsx`**: Inetum-branded footer (`#1F4E79`, "WSO2 API-M {version} | Custom Branding")
   and custom toaster styling. **Not yet enabled**: the `COPY` directive is
   commented out in the `Dockerfile`.
 
